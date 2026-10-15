@@ -1,52 +1,30 @@
 class Solution:
-    def determinePrefix(self, curr_substring: str, rep_letter: str) -> str:
-        prefix = ""
-        rep_letter_found = False
-        for c in curr_substring:
-
-            if rep_letter_found:
-                prefix += c
-
-            if c == rep_letter:
-                rep_letter_found = True
-
-        if prefix != "":
-            print("Found prefix: ", prefix)
-        return prefix
-
     def lengthOfLongestSubstring(self, s: str) -> int:
-        # Initialize, null length of longest substring, empty dict
-        longest_length = 0
-        current_length = 0
-        dictRep = {}
-        longest_string = ""
-        current_string = ""
+        l_point = 0
+        r_point= 0
+        dict_rep = {}
+        max_length = 0
+        curr_length = 0
 
         for letter in s:
-            print("current letter: ", letter)
-            if (letter not in dictRep):
-                dictRep[letter] = True
-                current_length += 1
-                current_string += letter
-
-                if (current_length > longest_length):
-                    longest_length = current_length
-                    longest_string = current_string
-                    print("New longest substring: ", longest_string, ". Length: ", longest_length)
+            if letter not in dict_rep:
+                dict_rep[letter] = 1
             else:
-                # Letter already exists, break and start over
-                dictRep = {}
+                dict_rep[letter] += 1
 
-                prefix = self.determinePrefix(current_string, letter)
-                current_string = prefix + letter
-                current_length = len(current_string)
+            while (dict_rep[letter] > 1):
+                letter_left_pointer = s[l_point]
+                dict_rep[letter_left_pointer] -= 1
+                l_point += 1
 
-                for c in current_string:
-                    dictRep[c] = True
+            curr_length = r_point - l_point + 1
+            if (curr_length > max_length):
+                max_length = curr_length
+            r_point += 1
 
-        return longest_length
+        return max_length
 
-test_string = "1R1T7"
+test_string = "abcabcbb"
 
 solver = Solution()
 result = solver.lengthOfLongestSubstring(test_string)
