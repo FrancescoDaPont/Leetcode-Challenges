@@ -1,5 +1,6 @@
 import math
 
+# Solution is O(n^2) but still good, can be reduced to O(n) by using Manacher's Algo
 class Solution:
     def longestPalindrome(self, s: str) -> str:
         longest_pal = ""
