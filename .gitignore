@@ -1,2 +1,4 @@
 .vscode/
 test.py
+uv.lock
+pyproject.toml
