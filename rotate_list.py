@@ -6,30 +6,27 @@ class ListNode:
 
 class Solution:
     def rotateRight(self, head: ListNode | None, k: int) -> ListNode | None:
-        dummy = ListNode(0, head)
+        if not head or not head.next or k == 0:
+            return head
+        
+        tail = head
+        length = 1
+        while tail.next:
+            tail = tail.next
+            length += 1
+        # Take modulo to avoid useless iterations
+        k = k % length
 
-        if dummy.next and dummy.next.next and k > 0:
-            tail = head
-            length = 1
-            while tail.next:
-                tail = tail.next
-                length += 1
-            # Take modulo to avoid useless iterations
-            k = k % length
-            
-            # For k times
-            for _ in range(k):
-                left = dummy.next
-                right = dummy.next.next
-                # Go through the whole list
-                while right.next:
-                    right = right.next
-                    left = left.next
+        # Make it a circular list
+        tail.next = head
 
-                # Truncate list on left
-                left.next = None
-                # Make right the first node
-                right.next = dummy.next
-                dummy.next = right
+        dist_from_tail = length - k
+        new_tail = head
+        for _ in range(dist_from_tail - 1):
+            new_tail = new_tail.next
 
-        return dummy.next
+        # Break the circle and get new head
+        new_head = new_tail.next
+        new_tail.next = None
+
+        return new_head
