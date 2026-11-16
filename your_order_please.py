@@ -1,23 +1,14 @@
-NUMS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
-
 def order(sentence:str):
     if sentence == "":
         return ""
+
+    result = []
     
-    num_to_word_dict = {}
-    words = sentence.split(" ")
+    words = sentence.split()
 
+    for i in range(1, 10):
+        for w in words:
+            if str(i) in w:
+                result.append(w)
 
-    for word in words:
-        for character in word:
-            if character in NUMS:
-                num_to_word_dict[int(character)] = word
-                break
-
-    sent_to_ret = num_to_word_dict[1]
-
-    for i in range(2, 10):
-        if i in num_to_word_dict:
-            sent_to_ret += " " + num_to_word_dict[i]
-
-    return sent_to_ret
+    return " ".join(result) # Means: join all elems in result spacing them with " "
