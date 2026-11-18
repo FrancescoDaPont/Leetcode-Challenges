@@ -29,7 +29,7 @@ class Solution:
 
             return
 
-        for num in range(100):
+        for num in range(10000):
             print("Step ", num, ": \n")
             """for row in octo_matrix:
                 print(row)"""
@@ -44,6 +44,19 @@ class Solution:
                         nr_flashes += 1
                         octo_matrix[r][c] = 0
                         modify_adj(r, c)
+
+            # Add check to see if in the current step all cells contain 0s
+            all_zeros = True
+            for r in range(10):
+                for c in range(10):
+                    if octo_matrix[r][c] != 0:
+                        all_zeros = False
+                        break
+
+            if all_zeros:
+                for row in octo_matrix:
+                    print(row)
+                return num
 
         return nr_flashes
 
