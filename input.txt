@@ -1,0 +1,5 @@
+Table: 4 Leg, 1 Top, 12 Screw
+Chair: 4 Leg, 1 Seat, 8 Screw
+Leg: 1 Wood, 2 Screw
+Top: 3 Wood, 1 Varnish
+Seat: 2 Wood, 1 Fabric
